@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.calendar-day {
+  @apply w-10 h-10 flex items-center justify-center text-sm rounded-lg cursor-pointer transition-colors;
+}
+
+.calendar-day:hover {
+  @apply bg-gray-100;
+}
+
+.calendar-day.blocked {
+  @apply bg-red-100 text-red-700;
+}
+
+.calendar-day.available {
+  @apply bg-green-100 text-green-700;
+}
+
+.calendar-day.checkin {
+  @apply bg-blue-100 text-blue-700;
+}
+
+.calendar-day.checkout {
+  @apply bg-purple-100 text-purple-700;
+}
